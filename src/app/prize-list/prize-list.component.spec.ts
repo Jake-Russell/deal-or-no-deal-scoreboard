@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PrizeListComponent } from './prize-list.component';
+import { AppModule } from '../app.module';
 
 describe('PrizeListComponent', () => {
   let component: PrizeListComponent;
@@ -8,7 +9,7 @@ describe('PrizeListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PrizeListComponent ]
+      imports: [AppModule]
     })
     .compileComponents();
 
