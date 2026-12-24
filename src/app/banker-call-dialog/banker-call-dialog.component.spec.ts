@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatDialogRef } from '@angular/material/dialog';
 
 import { BankerCallDialogComponent } from './banker-call-dialog.component';
+import { AppModule } from '../app.module';
 
 describe('BankerCallDialogComponent', () => {
   let component: BankerCallDialogComponent;
@@ -8,7 +10,13 @@ describe('BankerCallDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BankerCallDialogComponent ]
+      imports: [AppModule],
+      providers: [
+        {
+          provide: MatDialogRef,
+          useValue: { close: jasmine.createSpy('close') }
+        }
+      ]
     })
     .compileComponents();
 
